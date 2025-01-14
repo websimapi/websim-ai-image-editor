@@ -1,5 +1,6 @@
 import { jsxDEV } from "react/jsx-dev-runtime";
-import React, { useState } from "react";
+import React from "react";
+const { useState } = React;
 const PromptHistory = ({ history, onUserClick }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   if (!history || history.length <= 1) return null;
@@ -11,23 +12,23 @@ const PromptHistory = ({ history, onUserClick }) => {
         ")"
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 11,
+        lineNumber: 13,
         columnNumber: 9
       }),
       /* @__PURE__ */ jsxDEV("span", { className: "expand-icon", children: "\u25BC" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 12,
+        lineNumber: 14,
         columnNumber: 9
       })
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 10,
+      lineNumber: 12,
       columnNumber: 7
     }),
     /* @__PURE__ */ jsxDEV("div", { className: "prompt-history-entries", children: history.slice(1).map((entry, index) => /* @__PURE__ */ jsxDEV("div", { className: "prompt-history-entry", children: [
       /* @__PURE__ */ jsxDEV("div", { children: entry.prompt }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 17,
+        lineNumber: 19,
         columnNumber: 13
       }),
       entry.modifications && entry.type === "text" && /* @__PURE__ */ jsxDEV("div", { style: { fontSize: "0.8em", color: "#999" }, children: [
@@ -40,7 +41,7 @@ const PromptHistory = ({ history, onUserClick }) => {
         ")"
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 19,
+        lineNumber: 21,
         columnNumber: 15
       }),
       /* @__PURE__ */ jsxDEV("div", { className: "by-user", children: [
@@ -59,30 +60,31 @@ const PromptHistory = ({ history, onUserClick }) => {
           false,
           {
             fileName: "<stdin>",
-            lineNumber: 25,
+            lineNumber: 27,
             columnNumber: 18
           }
         )
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 24,
+        lineNumber: 26,
         columnNumber: 13
       })
     ] }, index, true, {
       fileName: "<stdin>",
-      lineNumber: 16,
+      lineNumber: 18,
       columnNumber: 11
     })) }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 14,
+      lineNumber: 16,
       columnNumber: 7
     })
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 9,
+    lineNumber: 11,
     columnNumber: 5
   });
 };
+window.PromptHistory = PromptHistory;
 var stdin_default = PromptHistory;
 export {
   stdin_default as default

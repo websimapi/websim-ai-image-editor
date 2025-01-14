@@ -1,7 +1,8 @@
 import { jsxDEV } from "react/jsx-dev-runtime";
 import React from "react";
-import PromptHistory from "./PromptHistory";
-import { useGallery } from "../hooks/useGallery";
+const PromptHistory = window.PromptHistory;
+const { useGallery } = window;
+const { useState } = React;
 const Gallery = ({ room }) => {
   const {
     images,
@@ -33,7 +34,7 @@ const Gallery = ({ room }) => {
           false,
           {
             fileName: "<stdin>",
-            lineNumber: 27,
+            lineNumber: 29,
             columnNumber: 11
           }
         ),
@@ -48,7 +49,7 @@ const Gallery = ({ room }) => {
           false,
           {
             fileName: "<stdin>",
-            lineNumber: 33,
+            lineNumber: 35,
             columnNumber: 11
           }
         ),
@@ -63,13 +64,13 @@ const Gallery = ({ room }) => {
           false,
           {
             fileName: "<stdin>",
-            lineNumber: 39,
+            lineNumber: 41,
             columnNumber: 11
           }
         )
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 26,
+        lineNumber: 28,
         columnNumber: 9
       }),
       userFilter && /* @__PURE__ */ jsxDEV("div", { id: "userFilterInfo", style: { display: "flex", alignItems: "center", gap: "1rem", marginBottom: "1rem", backgroundColor: "rgba(255,255,255,0.1)", padding: "0.5rem 1rem", borderRadius: "4px" }, children: [
@@ -77,22 +78,22 @@ const Gallery = ({ room }) => {
           "Showing images by: ",
           /* @__PURE__ */ jsxDEV("strong", { id: "userFilterName", children: userFilter }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 49,
+            lineNumber: 51,
             columnNumber: 38
           })
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 49,
+          lineNumber: 51,
           columnNumber: 13
         }),
         /* @__PURE__ */ jsxDEV("button", { className: "clear-filter-button", onClick: clearUserFilter, children: "Clear Filter" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 50,
+          lineNumber: 52,
           columnNumber: 13
         })
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 48,
+        lineNumber: 50,
         columnNumber: 11
       }),
       /* @__PURE__ */ jsxDEV("div", { className: "search-container", children: [
@@ -109,27 +110,27 @@ const Gallery = ({ room }) => {
           false,
           {
             fileName: "<stdin>",
-            lineNumber: 55,
+            lineNumber: 57,
             columnNumber: 11
           }
         ),
         /* @__PURE__ */ jsxDEV("svg", { className: "search-icon", viewBox: "0 0 24 24", children: /* @__PURE__ */ jsxDEV("path", { d: "M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M13.96,12.29L11.21,15.83L9.25,13.47L6.5,17H17.5L13.96,12.29Z" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 63,
+          lineNumber: 65,
           columnNumber: 13
         }) }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 62,
+          lineNumber: 64,
           columnNumber: 11
         })
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 54,
+        lineNumber: 56,
         columnNumber: 9
       })
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 25,
+      lineNumber: 27,
       columnNumber: 7
     }),
     /* @__PURE__ */ jsxDEV("div", { id: "gallery", className: "gallery", children: images.map((image) => /* @__PURE__ */ jsxDEV("div", { className: "gallery-item", children: [
@@ -146,19 +147,19 @@ const Gallery = ({ room }) => {
         false,
         {
           fileName: "<stdin>",
-          lineNumber: 71,
+          lineNumber: 73,
           columnNumber: 13
         }
       ),
       /* @__PURE__ */ jsxDEV("div", { className: "metadata", children: [
         /* @__PURE__ */ jsxDEV("div", { className: "image-title", style: { cursor: "pointer" }, children: image.title || image.prompt }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 79,
+          lineNumber: 81,
           columnNumber: 15
         }),
         /* @__PURE__ */ jsxDEV(PromptHistory, { history: image.promptHistory, onUserClick: handleUserFilter }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 80,
+          lineNumber: 82,
           columnNumber: 15
         }),
         /* @__PURE__ */ jsxDEV("div", { children: [
@@ -166,58 +167,58 @@ const Gallery = ({ room }) => {
           image.username
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 81,
+          lineNumber: 83,
           columnNumber: 15
         }),
         /* @__PURE__ */ jsxDEV("div", { children: new Date(image.created_at).toLocaleDateString() }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 82,
+          lineNumber: 84,
           columnNumber: 15
         })
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 78,
+        lineNumber: 80,
         columnNumber: 13
       }),
       image.username === room.party.client.username && /* @__PURE__ */ jsxDEV("div", { className: "gallery-item-controls", children: [
         /* @__PURE__ */ jsxDEV("button", { className: "edit-button", onClick: () => handleImageEdit(image.id), children: /* @__PURE__ */ jsxDEV("svg", { viewBox: "0 0 24 24", children: /* @__PURE__ */ jsxDEV("path", { d: "M20.71,7L12,2.35L6.34,8C4.78,9.56 4.78,12.11 6.34,13.66L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M13.96,12.29L11.21,15.83L9.25,13.47L6.5,17H17.5L13.96,12.29Z" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 89,
+          lineNumber: 91,
           columnNumber: 21
         }) }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 88,
+          lineNumber: 90,
           columnNumber: 19
         }) }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 87,
+          lineNumber: 89,
           columnNumber: 17
         }),
         /* @__PURE__ */ jsxDEV("button", { className: "delete-button", onClick: () => handleImageDelete(image.id), children: /* @__PURE__ */ jsxDEV("svg", { viewBox: "0 0 24 24", children: /* @__PURE__ */ jsxDEV("path", { d: "M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 94,
+          lineNumber: 96,
           columnNumber: 21
         }) }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 93,
+          lineNumber: 95,
           columnNumber: 19
         }) }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 92,
+          lineNumber: 94,
           columnNumber: 17
         })
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 86,
+        lineNumber: 88,
         columnNumber: 15
       })
     ] }, image.id, true, {
       fileName: "<stdin>",
-      lineNumber: 70,
+      lineNumber: 72,
       columnNumber: 11
     })) }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 68,
+      lineNumber: 70,
       columnNumber: 7
     }),
     /* @__PURE__ */ jsxDEV("div", { className: "gallery-pagination", children: [
@@ -234,7 +235,7 @@ const Gallery = ({ room }) => {
         false,
         {
           fileName: "<stdin>",
-          lineNumber: 104,
+          lineNumber: 106,
           columnNumber: 9
         }
       ),
@@ -245,7 +246,7 @@ const Gallery = ({ room }) => {
         totalPages
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 112,
+        lineNumber: 114,
         columnNumber: 9
       }),
       /* @__PURE__ */ jsxDEV(
@@ -261,22 +262,19 @@ const Gallery = ({ room }) => {
         false,
         {
           fileName: "<stdin>",
-          lineNumber: 113,
+          lineNumber: 115,
           columnNumber: 9
         }
       )
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 103,
+      lineNumber: 105,
       columnNumber: 7
     })
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 24,
+    lineNumber: 26,
     columnNumber: 5
   });
 };
-var stdin_default = Gallery;
-export {
-  stdin_default as default
-};
+window.Gallery = Gallery;

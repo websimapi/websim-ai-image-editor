@@ -142,6 +142,7 @@ const TextControls = ({ controls, onCommit, onCancel }) => {
     columnNumber: 5
   });
 };
+window.TextControls = TextControls;
 var stdin_default = TextControls;
 export {
   stdin_default as default

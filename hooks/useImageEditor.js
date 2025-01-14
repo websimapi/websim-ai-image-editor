@@ -321,3 +321,5 @@ export const useImageEditor = (room) => {
     isLoading
   };
 };
+
+window.useImageEditor = useImageEditor;

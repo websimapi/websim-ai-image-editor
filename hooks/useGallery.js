@@ -128,3 +128,5 @@ export const useGallery = (room) => {
     handleImageDelete
   };
 };
+
+window.useGallery = useGallery;
