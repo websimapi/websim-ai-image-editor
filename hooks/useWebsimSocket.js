@@ -1,6 +1,6 @@
 const { useState, useEffect } = React;
 
-export const useWebsimSocket = () => {
+const useWebsimSocket = () => {
   const [room, setRoom] = useState(null);
 
   useEffect(() => {
@@ -10,3 +10,5 @@ export const useWebsimSocket = () => {
 
   return room;
 };
+
+window.useWebsimSocket = useWebsimSocket;

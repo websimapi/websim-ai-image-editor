@@ -1,15 +1,15 @@
-import { useState, useEffect } from 'react';
+import React from 'react';
 
-export const useGallery = (room) => {
-  const [images, setImages] = useState([]);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [currentTab, setCurrentTab] = useState('recent');
-  const [searchTerm, setSearchTerm] = useState('');
-  const [userFilter, setUserFilter] = useState(null);
+const useGallery = (room) => {
+  const [images, setImages] = React.useState([]);
+  const [currentPage, setCurrentPage] = React.useState(1);
+  const [currentTab, setCurrentTab] = React.useState('recent');
+  const [searchTerm, setSearchTerm] = React.useState('');
+  const [userFilter, setUserFilter] = React.useState(null);
 
   const ITEMS_PER_PAGE = 10;
 
-  useEffect(() => {
+  React.useEffect(() => {
     const loadGallery = async () => {
       const galleryImages = await room.collection('gallery_images').getList();
       setImages(galleryImages);

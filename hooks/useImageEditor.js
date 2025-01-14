@@ -1,6 +1,6 @@
-import { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 
-export const useImageEditor = (room) => {
+const useImageEditor = (room) => {
   const [currentImage, setCurrentImage] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const canvasRef = useRef(null);

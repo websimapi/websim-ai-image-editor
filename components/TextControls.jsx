@@ -1,5 +1,5 @@
 import { jsxDEV } from "react/jsx-dev-runtime";
-import React from "react";
+import React, { useState, useEffect } from "react";
 const TextControls = ({ controls, onCommit, onCancel }) => {
   const handleTextChange = (e) => {
     controls.text = e.target.value;
