@@ -176,9 +176,7 @@ export const useImageEditor = (room) => {
 
   const handleAddToGallery = async () => {
     const canvas = canvasRef.current;
-    const promptInput = document.createElement('input');
-    promptInput.type = 'text';
-    promptInput.placeholder = 'Enter prompt for the image';
+    const promptInput = document.getElementById('promptInput');
     const prompt = promptInput.value.trim();
     if (!prompt) {
       alert('Please enter a prompt!');
@@ -187,29 +185,48 @@ export const useImageEditor = (room) => {
 
     try {
       const sourceImage = currentImage;
-      const promptHistory = sourceImage ? [...(sourceImage.promptHistory || [{
-        prompt: sourceImage.prompt,
-        timestamp: sourceImage.created_at,
-        username: sourceImage.username
-      }])] : [];
-      promptHistory.push({
-        prompt: prompt,
+      const newEntry = {
+        prompt,
         timestamp: new Date().toISOString(),
-        username: room.party.client.username
-      });
+        username: room.party.client.username,
+        type: tool, // Include the tool type
+        modifications: {} // Store any tool-specific modifications
+      };
+
+      // Add tool-specific data
+      if (tool === 'text') {
+        newEntry.modifications.text = textControls.text;
+        newEntry.modifications.font = textControls.font;
+        newEntry.modifications.size = textControls.size;
+        newEntry.modifications.color = textControls.color;
+      }
+
+      const promptHistory = sourceImage ? 
+        [...(sourceImage.promptHistory || [{
+          prompt: sourceImage.prompt,
+          timestamp: sourceImage.created_at,
+          username: sourceImage.username
+        }])] : [];
+
+      promptHistory.push(newEntry);
+
       const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
       const file = new File([blob], 'edited-image.png', { type: 'image/png' });
       const imageUrl = await room.upload(file);
+
       await room.collection('gallery_images').create({
-        prompt: prompt,
-        imageUrl: imageUrl,
+        prompt,
+        imageUrl,
         views: 0,
         uses: 0,
         modified: true,
-        promptHistory: promptHistory,
+        promptHistory,
         sourceImageId: sourceImage?.id
       });
+
       alert('Image added to gallery successfully!');
+      // Reset the input
+      promptInput.value = '';
     } catch (error) {
       console.error('Error adding to gallery:', error);
       alert('Failed to add image to gallery. Please try again.');
